@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c37f6a7fbcd9afc40afd7621767c465f, type: 3}
+  m_Name: AnbiComboMap
+  m_EditorClassIdentifier: 
+  comboDatas:
+  - {fileID: 11400000, guid: ac8da76169139b5488630dc9398b0f37, type: 2}
+  - {fileID: 11400000, guid: f0147b3f3601f5c4589fb16ebc4c10f4, type: 2}
+  - {fileID: 11400000, guid: 45332236ae105d3499d817f9903966a6, type: 2}
+  - {fileID: 11400000, guid: 1754f50d26d83694988ca511ab1e9866, type: 2}
+  - {fileID: 11400000, guid: c64968571db160442829aa93e59fa007, type: 2}
+  - {fileID: 11400000, guid: 9a255af5bb623a747b7f703faba240a9, type: 2}

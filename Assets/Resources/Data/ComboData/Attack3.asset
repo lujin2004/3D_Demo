@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdf7f346af7e51d409d978a0b278e5d9, type: 3}
+  m_Name: Attack3
+  m_EditorClassIdentifier: 
+  animaName: Attack3
+  comboTransitions:
+  - reciveInputType: 0
+    nextCombo: {fileID: 11400000, guid: c64968571db160442829aa93e59fa007, type: 2}
+  - reciveInputType: 1
+    nextCombo: {fileID: 11400000, guid: 9a255af5bb623a747b7f703faba240a9, type: 2}
+  - reciveInputType: 2
+    nextCombo: {fileID: 11400000, guid: f00c455d0352d9c47803440c0ca7172d, type: 2}
