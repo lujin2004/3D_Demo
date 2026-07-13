@@ -13,8 +13,9 @@ public class IdleState : MovementState
     public override void Enter()
     {
         base.Enter();
-        
-   
+        reuseableData.canRoate = true;
+
+
     }
 
     public override void Exit()

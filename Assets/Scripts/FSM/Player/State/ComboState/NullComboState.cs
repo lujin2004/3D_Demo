@@ -11,11 +11,11 @@ public class NullComboState : ComboState
 
     public override void Enter()
     {
-        Debug.Log("½øÈëNull");
+        
 
         stateMachine.currentCombo = stateMachine.nullCombo;
         base.Enter();
-        Debug.Log(stateMachine.currentCombo.animaName);
+        
     }
 
     public override void Exit()

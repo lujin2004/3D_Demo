@@ -15,8 +15,8 @@ public class ComboStateMachine : StateMachine
     {
         attackState=new AttackState(this);
         nullComboState = new NullComboState(this);
-
-        comboDatas = ResMgr.GetInstance().Load<ComboMap>("AnbiComboMap").comboDatas;
+        
+        comboDatas = ResMgr.GetInstance().Load<ComboMap>("Data/AnbiComboMap").comboDatas;
         Debug.Log(comboDatas.Count);
         foreach (ComboData data in comboDatas)
         {

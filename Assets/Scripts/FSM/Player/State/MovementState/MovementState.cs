@@ -22,6 +22,7 @@ public class MovementState : IState
     }
     public virtual void Enter()
     {
+        //reuseableData.canRoate=true;
         InputManager.instance.inputActions.Player.Move.started += OnMoveStarted;
         InputManager.instance.inputActions.Player.Move.performed += OnMovePerformed;
         InputManager.instance.inputActions.Player.Move.canceled += OnMoveCanceled;
@@ -75,21 +76,24 @@ public class MovementState : IState
     }
     public void RotateCharacter()
     {
-        if (InputManager.instance.MoveInput == Vector2.zero) return;
+        if (reuseableData.canRoate)
+        {
+            if (InputManager.instance.MoveInput == Vector2.zero) return;
 
-        // 计算目标角度（相对于摄像机）
-        float targetAngle = Mathf.Atan2(InputManager.instance.MoveInput.x, InputManager.instance.MoveInput.y)
-                            * Mathf.Rad2Deg + player.playerCamera.transform.eulerAngles.y;
+            // 计算目标角度（相对于摄像机）
+            float targetAngle = Mathf.Atan2(InputManager.instance.MoveInput.x, InputManager.instance.MoveInput.y)
+                                * Mathf.Rad2Deg + player.playerCamera.transform.eulerAngles.y;
 
-        // 使用 SmoothDampAngle 平滑旋转
-        float newAngle = Mathf.SmoothDampAngle(
-            player.transform.eulerAngles.y,
-            targetAngle,
-            ref rotationSpeed,
-            0.1f // 需要定义一个 rotationTime（如 0.1f）
-        );
+            // 使用 SmoothDampAngle 平滑旋转
+            float newAngle = Mathf.SmoothDampAngle(
+                player.transform.eulerAngles.y,
+                targetAngle,
+                ref rotationSpeed,
+                0.1f // 需要定义一个 rotationTime（如 0.1f）
+            );
 
-        player.transform.rotation = Quaternion.Euler(0f, newAngle, 0f);
+            player.transform.rotation = Quaternion.Euler(0f, newAngle, 0f);
+        }
     }
     public virtual void OnMoveStarted(InputAction.CallbackContext context)
     {
@@ -125,6 +129,21 @@ public class MovementState : IState
 
     public void AnimationCommend(string method)
     {
-        throw new NotImplementedException();
+        switch(method)
+        {
+            case "SetCanDashTrue":
+                reuseableData.canDash = true;
+                break;
+            case "SetCanDashFalse":
+                reuseableData.canDash = false;
+                break;
+            case "SetCanRoateTrue":
+                reuseableData.canRoate = true;
+                break;
+            case "SetCanRoateFalse":
+                Debug.Log("eeeee");
+                reuseableData.canRoate = false;
+                break;
+        }
     }
 }

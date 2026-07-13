@@ -166,9 +166,22 @@ public class ComboState : IState
             case "ReadSkillHoldEnd":
                 MonoMgr.GetInstance().RemoveUpdateListener(ReadSkillHold);
                 break;
+            case "SetWeaponEnable":
+                player.weapon.enabled = true;
+                break;
+            case "SetWeaponDisable":
+                player.weapon.enabled = false;
+                break;
+            case "TurnTarget":
+                TurnTarget();
+                break;
         }
     }
 
+    public void TurnTarget()
+    {
+
+    }
 
     public void ReadAttackHold()
     {

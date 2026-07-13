@@ -4,10 +4,11 @@ using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using static PlayerAnimationDetection;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour,IDamagedable
 {
     public GameObject playerCamera;
     public GameObject character;
+    public BoxCollider weapon;
     public Animator animator;
     private CharacterController controller;
 
@@ -28,7 +29,10 @@ public class Player : MonoBehaviour
         movementStateMachine =new MovementStateMachine(this);
         comboStateMachine =new ComboStateMachine(this);
 
-        
+        CharacterData characterData = 
+            JsonMgr.GetInstance().LoadJson<CharacterData>("CharacterData", JsonType.LitJson);
+
+
     }
 
     private void Start()
@@ -89,6 +93,31 @@ public class Player : MonoBehaviour
     #endregion
 
     #region 战斗状态攻击时敌人锁定
+
+    #endregion
+
+    #region IDamagedable接口实现
+
+    public void TakeDamage(Transform from, float damage)
+    {
+        Vector3 dirToEnemy = from.position - transform.position;
+        dirToEnemy.y = 0; // 只关心水平朝向
+        dirToEnemy.Normalize();
+
+        Vector3 playerForward = transform.forward;
+        playerForward.y = 0;
+        playerForward.Normalize();
+
+        float angle = Vector3.Angle(playerForward, dirToEnemy);
+
+        // 如果夹角小于阈值（如90°），则在身前；否则在身后
+        if( angle < 90f)
+        {
+            animator.CrossFade("HitFront", 0.1f);
+        }
+        else
+            animator.CrossFade("HitBack", 0.1f);
+    }
 
     #endregion
 }

@@ -1,3 +1,4 @@
+using Cinemachine;
 using UnityEngine;
 
 public class CameraContrller : MonoBehaviour
@@ -16,12 +17,17 @@ public class CameraContrller : MonoBehaviour
         yaw = angles.y;
         pitch = angles.x;
 
+        CinemachineVirtualCamera obj= GameObject.Find("VirtualCamera").GetComponent<CinemachineVirtualCamera>();
+        obj.Follow = transform;
+        obj.LookAt = transform;
+
         // 锁定光标（可选）
         Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()
     {
+
         // 获取鼠标移动增量
         Vector2 mouseDelta = InputManager.instance.LookInput;
 
