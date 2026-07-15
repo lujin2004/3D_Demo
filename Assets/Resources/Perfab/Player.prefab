@@ -130,6 +130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCamera: {fileID: 7396999452760236531}
   character: {fileID: 1136925134904691989}
+  weapon: {fileID: 59428956681873870}
   animator: {fileID: 0}
   gravityScale: 4
   groundSnapForce: -1

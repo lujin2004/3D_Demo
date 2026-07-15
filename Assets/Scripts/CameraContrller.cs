@@ -29,7 +29,7 @@ public class CameraContrller : MonoBehaviour
     {
 
         // 获取鼠标移动增量
-        Vector2 mouseDelta = InputManager.instance.LookInput;
+        Vector2 mouseDelta = InputManager.GetInstance().LookInput;
 
             // 更新水平角度（左右）
             yaw += mouseDelta.x * sensitivity;

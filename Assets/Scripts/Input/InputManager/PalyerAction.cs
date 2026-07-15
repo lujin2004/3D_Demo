@@ -582,7 +582,7 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Character"",
+                    ""name"": ""C_Key"",
                     ""type"": ""Button"",
                     ""id"": ""fafe513b-6663-45c9-b55a-98d362cc1874"",
                     ""expectedControlType"": """",
@@ -591,9 +591,18 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""BackPack"",
+                    ""name"": ""B_Key"",
                     ""type"": ""Button"",
                     ""id"": ""fcfd57da-8a1b-47ed-8169-df2dae782706"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Enter"",
+                    ""type"": ""Button"",
+                    ""id"": ""666ec556-364d-48cd-896d-2d6df2aa5967"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1037,7 +1046,7 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Character"",
+                    ""action"": ""C_Key"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1048,7 +1057,18 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""BackPack"",
+                    ""action"": ""B_Key"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""243a7a02-d272-4b3c-a620-cc3cc665f9a2"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Enter"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1140,8 +1160,9 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
         m_UI_TrackedDevicePosition = m_UI.FindAction("TrackedDevicePosition", throwIfNotFound: true);
         m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
         m_UI_Exit = m_UI.FindAction("Exit", throwIfNotFound: true);
-        m_UI_Character = m_UI.FindAction("Character", throwIfNotFound: true);
-        m_UI_BackPack = m_UI.FindAction("BackPack", throwIfNotFound: true);
+        m_UI_C_Key = m_UI.FindAction("C_Key", throwIfNotFound: true);
+        m_UI_B_Key = m_UI.FindAction("B_Key", throwIfNotFound: true);
+        m_UI_Enter = m_UI.FindAction("Enter", throwIfNotFound: true);
     }
 
     ~@PlayerAction()
@@ -1396,8 +1417,9 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_TrackedDevicePosition;
     private readonly InputAction m_UI_TrackedDeviceOrientation;
     private readonly InputAction m_UI_Exit;
-    private readonly InputAction m_UI_Character;
-    private readonly InputAction m_UI_BackPack;
+    private readonly InputAction m_UI_C_Key;
+    private readonly InputAction m_UI_B_Key;
+    private readonly InputAction m_UI_Enter;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -1454,13 +1476,17 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Exit => m_Wrapper.m_UI_Exit;
         /// <summary>
-        /// Provides access to the underlying input action "UI/Character".
+        /// Provides access to the underlying input action "UI/C_Key".
         /// </summary>
-        public InputAction @Character => m_Wrapper.m_UI_Character;
+        public InputAction @C_Key => m_Wrapper.m_UI_C_Key;
         /// <summary>
-        /// Provides access to the underlying input action "UI/BackPack".
+        /// Provides access to the underlying input action "UI/B_Key".
         /// </summary>
-        public InputAction @BackPack => m_Wrapper.m_UI_BackPack;
+        public InputAction @B_Key => m_Wrapper.m_UI_B_Key;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/Enter".
+        /// </summary>
+        public InputAction @Enter => m_Wrapper.m_UI_Enter;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1520,12 +1546,15 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
             @Exit.started += instance.OnExit;
             @Exit.performed += instance.OnExit;
             @Exit.canceled += instance.OnExit;
-            @Character.started += instance.OnCharacter;
-            @Character.performed += instance.OnCharacter;
-            @Character.canceled += instance.OnCharacter;
-            @BackPack.started += instance.OnBackPack;
-            @BackPack.performed += instance.OnBackPack;
-            @BackPack.canceled += instance.OnBackPack;
+            @C_Key.started += instance.OnC_Key;
+            @C_Key.performed += instance.OnC_Key;
+            @C_Key.canceled += instance.OnC_Key;
+            @B_Key.started += instance.OnB_Key;
+            @B_Key.performed += instance.OnB_Key;
+            @B_Key.canceled += instance.OnB_Key;
+            @Enter.started += instance.OnEnter;
+            @Enter.performed += instance.OnEnter;
+            @Enter.canceled += instance.OnEnter;
         }
 
         /// <summary>
@@ -1570,12 +1599,15 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
             @Exit.started -= instance.OnExit;
             @Exit.performed -= instance.OnExit;
             @Exit.canceled -= instance.OnExit;
-            @Character.started -= instance.OnCharacter;
-            @Character.performed -= instance.OnCharacter;
-            @Character.canceled -= instance.OnCharacter;
-            @BackPack.started -= instance.OnBackPack;
-            @BackPack.performed -= instance.OnBackPack;
-            @BackPack.canceled -= instance.OnBackPack;
+            @C_Key.started -= instance.OnC_Key;
+            @C_Key.performed -= instance.OnC_Key;
+            @C_Key.canceled -= instance.OnC_Key;
+            @B_Key.started -= instance.OnB_Key;
+            @B_Key.performed -= instance.OnB_Key;
+            @B_Key.canceled -= instance.OnB_Key;
+            @Enter.started -= instance.OnEnter;
+            @Enter.performed -= instance.OnEnter;
+            @Enter.canceled -= instance.OnEnter;
         }
 
         /// <summary>
@@ -1816,18 +1848,25 @@ public partial class @PlayerAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnExit(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Character" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "C_Key" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCharacter(InputAction.CallbackContext context);
+        void OnC_Key(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "BackPack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "B_Key" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnBackPack(InputAction.CallbackContext context);
+        void OnB_Key(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Enter" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEnter(InputAction.CallbackContext context);
     }
 }

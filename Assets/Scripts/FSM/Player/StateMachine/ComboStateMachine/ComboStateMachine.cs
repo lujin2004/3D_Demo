@@ -17,7 +17,6 @@ public class ComboStateMachine : StateMachine
         nullComboState = new NullComboState(this);
         
         comboDatas = ResMgr.GetInstance().Load<ComboMap>("Data/AnbiComboMap").comboDatas;
-        Debug.Log(comboDatas.Count);
         foreach (ComboData data in comboDatas)
         {
             if (data.animaName == "Null")

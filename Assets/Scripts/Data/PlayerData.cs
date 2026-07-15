@@ -6,8 +6,17 @@ using UnityEngine.InputSystem.HID;
 
 public class Item
 {
+    public enum ItemType
+    {
+        Weapon,
+        Develop,
+        Mission
+    }
+
     public int id;
+    public ItemType type;
     public string name;
+    public int maxNum;
     public int num;
 }
 
@@ -21,12 +30,13 @@ public class PlayerData
 public class CharacterData
 {
     public int level;
-    public int exp;
-    public int maxExp;
+    public int currentExp;
+    public int nextLeveExp;
 
     public float maxHealth;
     public float attackPower;
-    public float defense;
+    public float defensePower;
+    public float ImpactPower;
     public float criticalHitRate;
     public float criticalHitDamage;
 }

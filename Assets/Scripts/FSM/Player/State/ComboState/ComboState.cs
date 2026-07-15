@@ -31,10 +31,10 @@ public class ComboState : IState
     public virtual void Enter()
     {
 
-        InputManager.instance.inputActions.Player.Attack.performed += OnAttackStarted;
-        InputManager.instance.inputActions.Player.AttackHold.performed += OnAttackPerformed;
-        InputManager.instance.inputActions.Player.Skill.performed += OnSkillStarted;
-        InputManager.instance.inputActions.Player.SkillHold.performed += OnSkillPerformed;
+        InputManager.GetInstance().inputActions.Player.Attack.performed += OnAttackStarted;
+        InputManager.GetInstance().inputActions.Player.AttackHold.performed += OnAttackPerformed;
+        InputManager.GetInstance().inputActions.Player.Skill.performed += OnSkillStarted;
+        InputManager.GetInstance().inputActions.Player.SkillHold.performed += OnSkillPerformed;
           
             
         //获取所有下一连击的数据
@@ -61,10 +61,10 @@ public class ComboState : IState
 
     public virtual void Exit()
     {
-        InputManager.instance.inputActions.Player.Attack.performed -= OnAttackStarted;
-        InputManager.instance.inputActions.Player.AttackHold.performed -= OnAttackPerformed;
-        InputManager.instance.inputActions.Player.Skill.performed -= OnSkillStarted;
-        InputManager.instance.inputActions.Player.SkillHold.performed -= OnSkillPerformed;
+        InputManager.GetInstance().inputActions.Player.Attack.performed -= OnAttackStarted;
+        InputManager.GetInstance().inputActions.Player.AttackHold.performed -= OnAttackPerformed;
+        InputManager.GetInstance().inputActions.Player.Skill.performed -= OnSkillStarted;
+        InputManager.GetInstance().inputActions.Player.SkillHold.performed -= OnSkillPerformed;
 
         MonoMgr.GetInstance().RemoveUpdateListener(ReadAttackHold);
         MonoMgr.GetInstance().RemoveUpdateListener(ReadSkill);

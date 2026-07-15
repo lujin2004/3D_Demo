@@ -23,20 +23,20 @@ public class MovementState : IState
     public virtual void Enter()
     {
         //reuseableData.canRoate=true;
-        InputManager.instance.inputActions.Player.Move.started += OnMoveStarted;
-        InputManager.instance.inputActions.Player.Move.performed += OnMovePerformed;
-        InputManager.instance.inputActions.Player.Move.canceled += OnMoveCanceled;
-        InputManager.instance.inputActions.Player.Dash.started += OnDashStarted;
+        InputManager.GetInstance().inputActions.Player.Move.started += OnMoveStarted;
+        InputManager.GetInstance().inputActions.Player.Move.performed += OnMovePerformed;
+        InputManager.GetInstance().inputActions.Player.Move.canceled += OnMoveCanceled;
+        InputManager.GetInstance().inputActions.Player.Dash.started += OnDashStarted;
     }
 
    
 
     public virtual void Exit()
     {
-        InputManager.instance.inputActions.Player.Move.started -= OnMoveStarted;
-        InputManager.instance.inputActions.Player.Move.performed-=OnMovePerformed;
-        InputManager.instance.inputActions.Player.Move.canceled -= OnMoveCanceled;
-        InputManager.instance.inputActions.Player.Dash.started -= OnDashStarted;
+        InputManager.GetInstance().inputActions.Player.Move.started -= OnMoveStarted;
+        InputManager.GetInstance().inputActions.Player.Move.performed-=OnMovePerformed;
+        InputManager.GetInstance().inputActions.Player.Move.canceled -= OnMoveCanceled;
+        InputManager.GetInstance().inputActions.Player.Dash.started -= OnDashStarted;
     }
     public virtual void HandleInput()
     {
@@ -69,7 +69,7 @@ public class MovementState : IState
         cameraForward = cameraForward.normalized;
         cameraRight = cameraRight.normalized;
 
-        reuseableData.targetDirection = cameraForward * InputManager.instance.MoveInput.y + cameraRight * InputManager.instance.MoveInput.x;
+        reuseableData.targetDirection = cameraForward * InputManager.GetInstance().MoveInput.y + cameraRight * InputManager.GetInstance().MoveInput.x;
         reuseableData.targetDirection = reuseableData.targetDirection.normalized;
 
         return reuseableData.targetDirection;
@@ -78,10 +78,10 @@ public class MovementState : IState
     {
         if (reuseableData.canRoate)
         {
-            if (InputManager.instance.MoveInput == Vector2.zero) return;
+            if (InputManager.GetInstance().MoveInput == Vector2.zero) return;
 
             // 计算目标角度（相对于摄像机）
-            float targetAngle = Mathf.Atan2(InputManager.instance.MoveInput.x, InputManager.instance.MoveInput.y)
+            float targetAngle = Mathf.Atan2(InputManager.GetInstance().MoveInput.x, InputManager.GetInstance().MoveInput.y)
                                 * Mathf.Rad2Deg + player.playerCamera.transform.eulerAngles.y;
 
             // 使用 SmoothDampAngle 平滑旋转
@@ -113,7 +113,7 @@ public class MovementState : IState
     {
         if (reuseableData.canDash)
         {
-            if (InputManager.instance.MoveInput == Vector2.zero)
+            if (InputManager.GetInstance().MoveInput == Vector2.zero)
             {
                 animator.CrossFade(stateMachine.DashBack, 0.1f);
             }

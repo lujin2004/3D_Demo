@@ -8,41 +8,16 @@ public enum InputType
     Skill,
     SkillHold
 }
-public class InputManager : MonoBehaviour
+
+public class InputManager : BaseManager<InputManager>
 {
     public PlayerAction inputActions;
     public PlayerAction InputActions {  get { return inputActions; } }
-    public static InputManager instance;
 
-    private void Awake()
+    public InputManager() : base()
     {
-        // 单例初始化
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject); // 可选：跨场景保持
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        // 实例化 InputActions
-        if (inputActions == null)
-            inputActions = new PlayerAction();
-    }
-
-    private void OnEnable()
-    {
-        // 【关键】启用所有输入动作
-        inputActions?.Enable();
-    }
-
-    private void OnDisable()
-    {
-        // 禁用输入动作，释放资源
-        inputActions?.Disable();
+        inputActions=new PlayerAction();
+        inputActions.Enable();
     }
 
 

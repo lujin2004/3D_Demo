@@ -11,7 +11,8 @@ public class BasePanel : MonoBehaviour
 {
     public Dictionary<string ,List<UIBehaviour>>controlDic=new Dictionary<string, List<UIBehaviour>>();
 
-    void Awake()
+    #region 可重写的生命周期函数
+    protected virtual void Awake()
     {
         FindChildrenControl<Button>();
         FindChildrenControl<Image>();
@@ -22,20 +23,27 @@ public class BasePanel : MonoBehaviour
         FindChildrenControl<ScrollRect>();
     }
 
-    void Start()
+    protected virtual void Start()
     {
-        Init();
     }
-
-    #region 子类中可调用的初始化方法
-    protected virtual void Init()
+    protected virtual void OnEnable()
     {
-        //添加快捷键监听
-        InputManager.instance.inputActions.UI.Exit.performed += OnExit;
-        InputManager.instance.inputActions.UI.Character.performed += OnCharacter;
-        InputManager.instance.inputActions.UI.BackPack.performed += OnBackPack;
+    }
+    protected virtual void OnDisable()
+    {
+    }
+    protected virtual void OnDestroy()
+    {
     }
     #endregion
+
+    #region 供UIManager调用的绑定快捷键的方法
+    public virtual void OnExit(InputAction.CallbackContext ctx) { }
+    public virtual void OnC_Key(InputAction.CallbackContext ctx) { }
+    public virtual void OnB_Key(InputAction.CallbackContext ctx) { }
+    public virtual void OnEnter(InputAction.CallbackContext ctx) { }
+    #endregion
+
 
     public virtual void Show()
     {
@@ -66,17 +74,14 @@ public class BasePanel : MonoBehaviour
         {
             foreach(UIBehaviour c in controlDic[name])
             {
-                if(c is T)
+                if (c is T)
+                {
                     return c as T;
+                }
             }
         }
         return null;
     }
 
-    #region 玩家输入监听事件虚方法
-    protected virtual void OnExit(InputAction.CallbackContext ctx) { }
-    protected virtual void OnCharacter(InputAction.CallbackContext ctx) { }
-    protected virtual void OnBackPack(InputAction.CallbackContext ctx) { }
 
-    #endregion
 }

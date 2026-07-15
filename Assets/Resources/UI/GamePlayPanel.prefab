@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 7226974311526170376}
   - component: {fileID: 9066684225577795929}
   m_Layer: 5
-  m_Name: backPackBtn
+  m_Name: backpackBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

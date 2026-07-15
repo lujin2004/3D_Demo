@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public enum E_UI_Layer
 {
@@ -15,6 +16,8 @@ public enum E_UI_Layer
 public class UIManager : BaseManager<UIManager>
 {
     private Dictionary<string,BasePanel>panelDic=new Dictionary<string,BasePanel>();
+
+    public Stack<BasePanel> panelStack=new Stack<BasePanel>();
 
     public Transform canvas;
 
@@ -38,6 +41,12 @@ public class UIManager : BaseManager<UIManager>
 
         //¶¯Ì¬´´½¨EventSystem
         obj = ResMgr.GetInstance().Load<GameObject>("UI/EventSystem");
+
+        InputManager.GetInstance().InputActions.UI.Exit.performed += OnExit;
+        InputManager.GetInstance().InputActions.UI.C_Key.performed += OnC_Key;
+        InputManager.GetInstance().InputActions.UI.B_Key.performed += OnB_Key;
+        InputManager.GetInstance().InputActions.UI.Enter.performed += OnEnter;
+
         GameObject.DontDestroyOnLoad(obj);
     }
 
@@ -58,6 +67,7 @@ public class UIManager : BaseManager<UIManager>
 
             panelDic[name].Show();
 
+            panelStack.Push(panelDic[name]);
             return;
         }
 
@@ -99,6 +109,9 @@ public class UIManager : BaseManager<UIManager>
 
             //´æ´¢Ãæ°å
             panelDic.Add(name, panel);
+            Debug.Log("Ìí¼Ó×Öµä "+panelDic[name]);
+            panelStack.Push(panel);
+            Debug.Log("Ñ¹Õ» " + panelStack.Peek());
         });
     }
     
@@ -110,8 +123,8 @@ public class UIManager : BaseManager<UIManager>
     {
         if (panelDic.ContainsKey(name))
         {
-            GameObject.Destroy(panelDic[name].gameObject);
-            panelDic.Remove(name);
+            panelDic[name].Hide();
+            panelStack.Pop();
         }
 
     }
@@ -122,4 +135,11 @@ public class UIManager : BaseManager<UIManager>
             return panelDic[name] as T;
         return null;
     }
+
+    #region ¼àÌý·½·¨
+    private void OnExit(InputAction.CallbackContext ctx) { panelStack.Peek().OnExit(ctx); }
+    private void OnC_Key(InputAction.CallbackContext ctx) { panelStack.Peek().OnC_Key(ctx); }
+    private void OnB_Key(InputAction.CallbackContext ctx) { panelStack.Peek().OnB_Key(ctx); }
+    private void OnEnter(InputAction.CallbackContext ctx) { panelStack.Peek().OnEnter(ctx); }
+    #endregion
 }

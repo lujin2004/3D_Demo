@@ -496,7 +496,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Character",
+                    "name": "C_Key",
                     "type": "Button",
                     "id": "fafe513b-6663-45c9-b55a-98d362cc1874",
                     "expectedControlType": "",
@@ -505,9 +505,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "BackPack",
+                    "name": "B_Key",
                     "type": "Button",
                     "id": "fcfd57da-8a1b-47ed-8169-df2dae782706",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Enter",
+                    "type": "Button",
+                    "id": "666ec556-364d-48cd-896d-2d6df2aa5967",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -951,7 +960,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Character",
+                    "action": "C_Key",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -962,7 +971,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "BackPack",
+                    "action": "B_Key",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "243a7a02-d272-4b3c-a620-cc3cc665f9a2",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Enter",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
