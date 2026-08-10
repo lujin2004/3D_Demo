@@ -15,6 +15,21 @@ public class SettingPanel : BasePanel
     private Toggle otherToggle;
     private Button exitBtn;
 
+
+    public override void Hide()
+    {
+        base.Hide();
+        GameManager.Instance.SetMouseLockState(true);
+        InputManager.GetInstance().SetPlayerReceivableState(true);
+    }
+
+
+    public override void Show()
+    {
+        base.Show();
+        GameManager.Instance.SetMouseLockState(false);
+        InputManager.GetInstance().SetPlayerReceivableState(false);
+    }
     protected override void Awake()
     {
         base.Awake();
@@ -34,7 +49,7 @@ public class SettingPanel : BasePanel
 
         audioToggle.onValueChanged.AddListener(OnAudio);
         otherToggle.onValueChanged.AddListener(OnOther);
-        exitBtn.onClick.AddListener(OnExit);
+        exitBtn.onClick.AddListener(BtnEsc);
     }
     protected override void Start()
     {
@@ -47,7 +62,7 @@ public class SettingPanel : BasePanel
 
         audioToggle.onValueChanged.RemoveListener(OnAudio);
         otherToggle.onValueChanged.RemoveListener(OnOther);
-        exitBtn.onClick.RemoveListener(OnExit);
+        exitBtn.onClick.RemoveListener(BtnEsc);
     }
 
     
@@ -59,13 +74,16 @@ public class SettingPanel : BasePanel
     {
         otherPanel.gameObject.SetActive(isOn);
     }
-    private void OnExit()
+
+    public void BtnEsc()
     {
         UIManager.GetInstance().HidePanel("SettingPanel");
     }
 
-    public override void OnExit(InputAction.CallbackContext ctx)
+    public override void OnEsc()
     {
+        base.OnEsc();
         exitBtn.onClick.Invoke();
     }
+
 }

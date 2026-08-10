@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animaName: Null
   comboTransitions:
-  - reciveInputType: 0
+  - reciveInputType: 6
     nextCombo: {fileID: 11400000, guid: f0147b3f3601f5c4589fb16ebc4c10f4, type: 2}
-  - reciveInputType: 2
+  - reciveInputType: 8
     nextCombo: {fileID: 11400000, guid: 3e285286a1deadb4894b6fba541e1e06, type: 2}

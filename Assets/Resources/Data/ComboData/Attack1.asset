@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animaName: Attack1
   comboTransitions:
-  - reciveInputType: 0
+  - reciveInputType: 6
     nextCombo: {fileID: 11400000, guid: 45332236ae105d3499d817f9903966a6, type: 2}

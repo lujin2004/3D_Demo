@@ -42,10 +42,10 @@ public class UIManager : BaseManager<UIManager>
         //动态创建EventSystem
         obj = ResMgr.GetInstance().Load<GameObject>("UI/EventSystem");
 
-        InputManager.GetInstance().InputActions.UI.Exit.performed += OnExit;
-        InputManager.GetInstance().InputActions.UI.C_Key.performed += OnC_Key;
-        InputManager.GetInstance().InputActions.UI.B_Key.performed += OnB_Key;
-        InputManager.GetInstance().InputActions.UI.Enter.performed += OnEnter;
+        InputManager.GetInstance().On_Esc_Pressed += OnExit;
+        InputManager.GetInstance().On_C_Pressed += OnC_Key;
+        InputManager.GetInstance().On_B_Pressed += OnB_Key;
+        InputManager.GetInstance().On_Enter_Pressed += OnEnter;
 
         GameObject.DontDestroyOnLoad(obj);
     }
@@ -137,9 +137,9 @@ public class UIManager : BaseManager<UIManager>
     }
 
     #region 监听方法
-    private void OnExit(InputAction.CallbackContext ctx) { panelStack.Peek().OnExit(ctx); }
-    private void OnC_Key(InputAction.CallbackContext ctx) { panelStack.Peek().OnC_Key(ctx); }
-    private void OnB_Key(InputAction.CallbackContext ctx) { panelStack.Peek().OnB_Key(ctx); }
-    private void OnEnter(InputAction.CallbackContext ctx) { panelStack.Peek().OnEnter(ctx); }
+    private void OnExit() { panelStack.Peek().OnEsc(); }
+    private void OnC_Key() { panelStack.Peek().OnC_Key(); }
+    private void OnB_Key() { panelStack.Peek().OnB_Key(); }
+    private void OnEnter() { panelStack.Peek().OnEnter(); }
     #endregion
 }

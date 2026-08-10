@@ -62,8 +62,8 @@ public class MovementState : IState
     public Vector2 GetTargetDirection()
     {
 
-        Vector3 cameraForward = player.playerCamera.transform.forward;
-        Vector3 cameraRight = player.playerCamera.transform.right;
+        Vector3 cameraForward = player.cameraRoot.transform.forward;
+        Vector3 cameraRight = player.cameraRoot.transform.right;
         cameraForward.y = 0;
         cameraRight.y = 0;
         cameraForward = cameraForward.normalized;
@@ -82,7 +82,7 @@ public class MovementState : IState
 
             // 计算目标角度（相对于摄像机）
             float targetAngle = Mathf.Atan2(InputManager.GetInstance().MoveInput.x, InputManager.GetInstance().MoveInput.y)
-                                * Mathf.Rad2Deg + player.playerCamera.transform.eulerAngles.y;
+                                * Mathf.Rad2Deg + player.cameraRoot.transform.eulerAngles.y;
 
             // 使用 SmoothDampAngle 平滑旋转
             float newAngle = Mathf.SmoothDampAngle(

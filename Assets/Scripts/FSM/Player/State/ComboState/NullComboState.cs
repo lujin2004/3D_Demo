@@ -40,16 +40,17 @@ public class NullComboState : ComboState
 
     public override void OnAttackStarted(InputAction.CallbackContext context)
     {
-        animator.CrossFade("Attack1", 0.1f);
         stateMachine.currentCombo = attackTrans.nextCombo;
+        animator.CrossFade("Attack1", 0.1f);
+        
         
     }
 
     public override void OnSkillStarted(InputAction.CallbackContext context)
     {
-        
-        animator.CrossFade("ExSkill", 0.1f);
         stateMachine.currentCombo = skillTrans.nextCombo;
+        animator.CrossFade("ExSkill", 0.1f);
+        
     }
 
     public override void Update()

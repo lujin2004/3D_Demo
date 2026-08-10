@@ -74,6 +74,9 @@ public static class EventCenter
             (eventDic[eventName] as Action<T1, T2, T3>)?.Invoke(arg1, arg2, arg3);
 
     }
+
+
+
     public static void AddHandler(object eventName,Delegate action)
     {
         if (eventDic.ContainsKey(eventName))

@@ -41,18 +41,24 @@ public class GamePlayPanel :BasePanel
         btnCharacter.onClick.RemoveListener(OnCharacter);
         btnBackpack.onClick.RemoveListener(OnBackpack);
         btnSetting.onClick.RemoveListener(OnSetting);
+
+    }
+
+    public override void Show()
+    {
+        base.Show();
+        GameManager.Instance.SetMouseLockState(true);
     }
 
 
     #region 快捷键和按钮监听事件方法
     public void OnSetting() {  UIManager.GetInstance().ShowPanel<SettingPanel>("SettingPanel", E_UI_Layer.System, null); }
     protected void OnCharacter() {  UIManager.GetInstance().ShowPanel<CharacterPanel>("CharacterPanel", E_UI_Layer.Mid, null); }
-    protected void OnBackpack() { UIManager.GetInstance().ShowPanel<BackpackPanel>("BackpackPanel", E_UI_Layer.Mid, null); }
+    protected void OnBackpack() { UIManager.GetInstance().ShowPanel<BackpackPanel>("Backpack/BackpackPanel", E_UI_Layer.Mid, null); }
 
-    public override void OnExit(InputAction.CallbackContext ctx) { btnSetting.onClick.Invoke(); }
-    public override void OnC_Key(InputAction.CallbackContext ctx) { btnCharacter.onClick.Invoke(); }
-    public override void OnB_Key(InputAction.CallbackContext ctx) { btnBackpack.onClick.Invoke(); }
-
+    public override void OnB_Key() { btnBackpack.onClick.Invoke(); }
+    public override void OnC_Key() { btnCharacter.onClick.Invoke(); }
+    public override void OnEsc() { btnSetting.onClick.Invoke(); }
 
     #endregion
 }

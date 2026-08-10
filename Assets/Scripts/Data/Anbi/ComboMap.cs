@@ -6,4 +6,5 @@ using UnityEngine;
 public class ComboMap :ScriptableObject
 {
     public List<ComboData> comboDatas;
+
 }

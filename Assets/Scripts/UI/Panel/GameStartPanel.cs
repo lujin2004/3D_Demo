@@ -9,27 +9,6 @@ public class GameStartPanel : BasePanel
     private Button btnStart;
     private Button btnExit;
 
-    #region
-    public override void OnB_Key(InputAction.CallbackContext ctx)
-    {
-        base.OnB_Key(ctx);
-    }
-
-    public override void OnC_Key(InputAction.CallbackContext ctx)
-    {
-        base.OnC_Key(ctx);
-    }
-
-    public override void OnEnter(InputAction.CallbackContext ctx)
-    {
-        base.OnEnter(ctx);
-    }
-
-    public override void OnExit(InputAction.CallbackContext ctx)
-    {
-        base.OnExit(ctx);
-    }
-    #endregion
 
     protected override void Awake()
     {
@@ -67,7 +46,7 @@ public class GameStartPanel : BasePanel
         SceneMgr.GetInstance().LoadSenceAsyn("CityScene",()=>
         {
             UIManager.GetInstance().HidePanel("GameStartPanel");
-            UIManager.GetInstance().ShowPanel<GamePlayPanel>("GamePlayPanel", E_UI_Layer.Bot, null);
+            
         });
     }
     private void OnExit()

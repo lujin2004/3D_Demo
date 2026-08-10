@@ -8,7 +8,7 @@ public class EnemyWeapon : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.GetComponent<Player>().TakeDamage(transform, 30f);
+            other.GetComponent<Player>().TakeDamage(transform, 10f);
         }
     }
 }

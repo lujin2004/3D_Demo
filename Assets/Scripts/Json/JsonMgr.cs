@@ -52,6 +52,7 @@ public class JsonMgr : BaseManager<JsonMgr>
             return new T();
 
         T data = default(T);
+        Debug.Log($"≥¢ ‘º”‘ÿ¬∑æ∂£∫{path}");
         string jsonStr=File.ReadAllText(path);
 
         switch (type)

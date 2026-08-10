@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BaseManager <T> where T:new()
 {
-    public static T instance;
+    private static T instance;
 
     public static T GetInstance()
     {

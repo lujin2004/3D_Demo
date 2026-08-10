@@ -38,10 +38,10 @@ public class BasePanel : MonoBehaviour
     #endregion
 
     #region 供UIManager调用的绑定快捷键的方法
-    public virtual void OnExit(InputAction.CallbackContext ctx) { }
-    public virtual void OnC_Key(InputAction.CallbackContext ctx) { }
-    public virtual void OnB_Key(InputAction.CallbackContext ctx) { }
-    public virtual void OnEnter(InputAction.CallbackContext ctx) { }
+    public virtual void OnEsc() { }
+    public virtual void OnC_Key() { }
+    public virtual void OnB_Key() { }
+    public virtual void OnEnter() { }
     #endregion
 
 

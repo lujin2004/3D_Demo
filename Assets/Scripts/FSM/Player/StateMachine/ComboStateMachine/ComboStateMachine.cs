@@ -9,23 +9,19 @@ public class ComboStateMachine : StateMachine
 
     public ComboData currentCombo;
     public ComboData nullCombo;
-    public List<ComboData> comboDatas;
+    public List<ComboData> comboMapDatas;
 
     public ComboStateMachine(Player player) : base(player)
     {
         attackState=new AttackState(this);
         nullComboState = new NullComboState(this);
         
-        comboDatas = ResMgr.GetInstance().Load<ComboMap>("Data/AnbiComboMap").comboDatas;
-        foreach (ComboData data in comboDatas)
-        {
-            if (data.animaName == "Null")
-            {
-                currentCombo = data;
-                nullCombo = data;
+        comboMapDatas = ResMgr.GetInstance().Load<ComboMap>("Data/AnbiComboMap").comboDatas;
+        Debug.Log("加载技能表" + comboMapDatas is null);
+        nullCombo = comboMapDatas[0];
+        currentCombo= comboMapDatas[0];
 
-            }
-        }
+
 
     }
 

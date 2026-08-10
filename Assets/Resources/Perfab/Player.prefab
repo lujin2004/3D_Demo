@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5078882272406356864}
   - component: {fileID: 5556344930763346515}
   - component: {fileID: 1141116950000803560}
-  - component: {fileID: 6816872016279684849}
   - component: {fileID: 9129325944379551347}
   - component: {fileID: 5525977234098544941}
   m_Layer: 3
@@ -30,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 6490286635404588736}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.057, z: -1.122}
+  m_LocalPosition: {x: 0, y: 0, z: -1.122}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -86,36 +85,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
---- !u!114 &6816872016279684849
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6490286635404588736}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: eac77d254f98ebc478b1e38d40711bf1, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!114 &9129325944379551347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128,8 +97,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44ee7d7bae7294a459485314c4ca5367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 7396999452760236531}
-  character: {fileID: 1136925134904691989}
+  maxHealth: 100
+  currentHealth: 100
+  cameraRoot: {fileID: 7396999452760236531}
+  characterModel: {fileID: 1136925134904691989}
   weapon: {fileID: 59428956681873870}
   animator: {fileID: 0}
   gravityScale: 4

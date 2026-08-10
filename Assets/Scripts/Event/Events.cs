@@ -4,7 +4,8 @@ using UnityEngine;
 
 public static class Events 
 {
-    
+    public static EventKey<float,int> playerHitted=new EventKey<float,int>();
+    public static EventKey playerDied = new EventKey();
 
 
 }

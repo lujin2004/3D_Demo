@@ -91,5 +91,9 @@ public class Enemy : MonoBehaviour,IDamagedable
     {
         animator.CrossFade("Hit",0.1f);
     }
+    public void Died()
+    {
+
+    }
     #endregion
 }

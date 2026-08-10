@@ -9,7 +9,8 @@ public class ResMgr : BaseManager<ResMgr>
     public T Load<T>(string name) where T : Object
     {
         T res=Resources.Load<T>(name);
-        Debug.Log(res);
+        Debug.Log("加载"+name);
+        Debug.Log(res is not null);
         //判断资源类型，是否需要实例化
         if (res is GameObject)
             return GameObject.Instantiate(res);

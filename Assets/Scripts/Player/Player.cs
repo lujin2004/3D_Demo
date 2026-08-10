@@ -6,8 +6,11 @@ using static PlayerAnimationDetection;
 
 public class Player : MonoBehaviour,IDamagedable
 {
-    public GameObject playerCamera;
-    public GameObject character;
+    public int maxHealth;
+    public float currentHealth;
+
+    public GameObject cameraRoot;
+    public GameObject characterModel;
     public BoxCollider weapon;
     public Animator animator;
     private CharacterController controller;
@@ -29,16 +32,14 @@ public class Player : MonoBehaviour,IDamagedable
         movementStateMachine =new MovementStateMachine(this);
         comboStateMachine =new ComboStateMachine(this);
 
-        CharacterData characterData = 
-            JsonMgr.GetInstance().LoadJson<CharacterData>("CharacterData", JsonType.LitJson);
+        currentHealth = maxHealth;
 
 
     }
 
     private void Start()
     {
-
-        animator.CrossFade("Idle", 0.1f);
+        movementStateMachine.TranslateState(movementStateMachine.idleState);
         comboStateMachine.TranslateState(comboStateMachine.nullComboState);
     }
 
@@ -49,7 +50,7 @@ public class Player : MonoBehaviour,IDamagedable
         comboStateMachine.Update();
 
             Vector3 vector3 = new Vector3(0, -1f, 0);
-            controller.Move(vector3 * Time.deltaTime);
+          //  controller.Move(vector3 * Time.deltaTime);
             verticalSpeed += Physics.gravity.y * gravityScale * Time.deltaTime;
 
     }
@@ -117,6 +118,26 @@ public class Player : MonoBehaviour,IDamagedable
         }
         else
             animator.CrossFade("HitBack", 0.1f);
+
+        currentHealth -= damage;
+        
+        EventCenter.Broadcast<float,int>(Events.playerHitted,currentHealth,maxHealth);
+        if (currentHealth <= 0)
+        {
+            Died();
+            EventCenter.Broadcast(Events.playerDied);
+        }
+    }
+    public void Died()
+    {
+        animator.CrossFade("Die", 0.1f);
+        controller.enabled = false;
+        Invoke("ReStart", 3f);  
+    }
+
+    public void ReStart()
+    {
+        SceneMgr.GetInstance().LoadSenceAsyn("CityScene", null);
     }
 
     #endregion
